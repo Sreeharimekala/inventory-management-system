@@ -1,0 +1,49 @@
+<h2>Inventory Dashboard</h2>
+
+<h3>Total Inventory Value: {{ total_stock_value }}</h3>
+
+<a href="/stock-entry/">Stock Entry</a>
+
+<h3>Product Stock</h3>
+
+<table border="1">
+<tr>
+    <th>Code</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Current Stock</th>
+    <th>Unit Price</th>
+    <th>Stock Value</th>
+</tr>
+
+{% for p in products %}
+<tr>
+    <td>{{ p.product_code }}</td>
+    <td>{{ p.product_name }}</td>
+    <td>{{ p.category }}</td>
+    <td>{{ p.current_stock }}</td>
+    <td>{{ p.unit_price }}</td>
+    <td>{{ p.stock_value }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Low Stock Products</h3>
+
+<table border="1">
+<tr>
+    <th>Code</th>
+    <th>Name</th>
+    <th>Current Stock</th>
+    <th>Reorder Level</th>
+</tr>
+
+{% for p in low_stock_products %}
+<tr>
+    <td>{{ p.product_code }}</td>
+    <td>{{ p.product_name }}</td>
+    <td>{{ p.current_stock }}</td>
+    <td>{{ p.reorder_level }}</td>
+</tr>
+{% endfor %}
+</table>
